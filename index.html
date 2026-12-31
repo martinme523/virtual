@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d20">
+  <meta name="description" content="A New Year’s Eve fireworks surprise you can discover through your camera.">
+  <title>Midnight in London · 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/spark.svg">
+</head>
+<body>
+  <main id="app" data-stage="cover">
+    <video id="camera" muted playsinline aria-hidden="true"></video>
+    <div class="backdrop" aria-hidden="true"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <header>
+      <a id="brand" class="brand" href="./" aria-label="Midnight in London home">
+        <img src="/spark.svg" width="34" height="34" alt="">
+        <span>Midnight<br><b>in London</b></span>
+      </a>
+      <a id="create-link" class="outline" href="?create=1">Personalise a link</a>
+      <div class="camera-actions">
+        <button id="sound" class="outline" type="button" aria-pressed="true" hidden>Sound on</button>
+        <button id="end" class="outline" type="button" hidden>Exit camera</button>
+      </div>
+    </header>
+    <section id="cover" class="cover">
+      <p id="invited" class="eyebrow">NEW YEAR’S EVE · 2027</p>
+      <h1>Midnight<br><em>in London</em></h1>
+      <p class="intro">A little London is hiding in your world.</p>
+      <button id="open-camera" class="primary" type="button">Open camera <span aria-hidden="true">✦</span></button>
+      <p class="privacy">Your camera stays on this device.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section id="ar-hud" class="ar-hud" hidden>
+      <div id="reticle" class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p id="countdown" class="countdown" aria-live="polite" hidden></p>
+      <div class="hud-bottom">
+        <p id="hint" class="hint" role="status"></p>
+        <button id="follow" class="outline" type="button" hidden>Enable motion</button>
+        <div id="after-show" class="after-show" hidden>
+          <button id="again" class="outline" type="button">Watch the fireworks again</button>
+          <button id="finish" class="outline" type="button">Finish</button>
+        </div>
+      </div>
+    </section>
+    <section id="creator" class="creator" hidden>
+      <p class="eyebrow">NEW YEAR’S EVE · 2027</p>
+      <h1>Make it <em>theirs.</em></h1>
+      <form id="invite-form">
+        <label for="recipient">Recipient’s name</label>
+        <input id="recipient" name="recipient" required maxlength="28" autocomplete="off" placeholder="e.g. Alex">
+        <button class="primary" type="submit">Create link <span aria-hidden="true">✦</span></button>
+      </form>
+      <div id="created" hidden>
+        <label for="share-url">Personalised link</label>
+        <input id="share-url" readonly>
+        <div class="actions">
+          <button id="copy" class="outline" type="button">Copy link</button>
+          <a id="preview" class="outline" target="_blank" rel="noopener">Preview invite</a>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </section>
+    <p id="accessible-greeting" class="sr-only" role="status"></p>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
